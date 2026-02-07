@@ -15,13 +15,41 @@ class RequiredLPPercentage(Range):
     range_end = 100
     display_name = "Required LP Percentage"
 
+class CheckMode(Choice):
+    """
+    Which checks are used in the item pool.
+    """
+    display_name = "Check Mode"
+    option_objectives = 0
+    option_victories = 1
+    option_champion_victories = 2
+    default = 1
+
+class VictoryChecks(Range):
+    """
+    Number of victory checks available when Check Mode is victories.
+    """
+    default = 20
+    range_start = 1
+    range_end = 200
+    display_name = "Victory Checks"
+
 class Champions(OptionSet):
     """
     Which champions are possibly included in the item pool?
+    Leave empty to use all champions.
     """
     display_name = "Champions"
     valid_keys = [champions[champion_id]["name"] for champion_id in champions]
-    default = sorted(set([champions[champion_id]["name"] for champion_id in champions]))
+    default = set()
+
+class ExcludeChampions(OptionSet):
+    """
+    Which champions should be excluded from the item pool?
+    """
+    display_name = "Exclude Champions"
+    valid_keys = [champions[champion_id]["name"] for champion_id in champions]
+    default = set()
 
 class RequiredCreepScore(Range):
     """
@@ -79,7 +107,10 @@ class ChampionSubsetCount(Range):
 
 @dataclass
 class LOLOptions(PerGameCommonOptions):
+    check_mode: CheckMode
+    victory_checks: VictoryChecks
     champions: Champions
+    exclude_champions: ExcludeChampions
     required_creep_score: RequiredCreepScore
     required_vision_score: RequiredVisionScore
     required_kills: RequiredKills

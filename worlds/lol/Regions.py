@@ -1,7 +1,7 @@
 from typing import Dict, List, NamedTuple, Optional
 
 from BaseClasses import MultiWorld, Region, Entrance
-from .Locations import LOLLocation, location_table, get_locations_by_category
+from .Locations import LOLLocation, location_table, get_locations_by_category, VICTORY_MAX
 from .Data import champions
 
 
@@ -17,21 +17,30 @@ def create_regions(multiworld: MultiWorld, player: int, options, possible_champi
     }
 
     # Set up locations
-    
-    for champion_id in champions:
-        champion_name = champions[champion_id]["name"]
-        if champion_name in possible_champions:
-            regions["Match"].locations.append(champion_name + " - Assist Taking Dragon")
-            regions["Match"].locations.append(champion_name + " - Assist Taking Rift Herald")
-            regions["Match"].locations.append(champion_name + " - Assist Taking Baron")
-            regions["Match"].locations.append(champion_name + " - Assist Taking Tower")
-            regions["Match"].locations.append(champion_name + " - Assist Taking Inhibitor")
-            regions["Match"].locations.append(champion_name + " - Get X Assists")
-            if "Support" in champions[champion_id]["tags"]:
-                regions["Match"].locations.append(champion_name + " - Get X Ward Score")
-            if "Support" not in champions[champion_id]["tags"]:
-                regions["Match"].locations.append(champion_name + " - Get X Kills")
-                regions["Match"].locations.append(champion_name + " - Get X Creep Score")
+    if options.check_mode == "victories":
+        victory_count = min(int(options.victory_checks), VICTORY_MAX)
+        for i in range(1, victory_count + 1):
+            regions["Match"].locations.append("Victory " + str(i))
+    elif options.check_mode == "champion_victories":
+        for champion_id in champions:
+            champion_name = champions[champion_id]["name"]
+            if champion_name in possible_champions:
+                regions["Match"].locations.append(champion_name + " - Win a Match")
+    else:
+        for champion_id in champions:
+            champion_name = champions[champion_id]["name"]
+            if champion_name in possible_champions:
+                regions["Match"].locations.append(champion_name + " - Assist Taking Dragon")
+                regions["Match"].locations.append(champion_name + " - Assist Taking Rift Herald")
+                regions["Match"].locations.append(champion_name + " - Assist Taking Baron")
+                regions["Match"].locations.append(champion_name + " - Assist Taking Tower")
+                regions["Match"].locations.append(champion_name + " - Assist Taking Inhibitor")
+                regions["Match"].locations.append(champion_name + " - Get X Assists")
+                if "Support" in champions[champion_id]["tags"]:
+                    regions["Match"].locations.append(champion_name + " - Get X Ward Score")
+                if "Support" not in champions[champion_id]["tags"]:
+                    regions["Match"].locations.append(champion_name + " - Get X Kills")
+                    regions["Match"].locations.append(champion_name + " - Get X Creep Score")
     for i in range(min(options.starting_champions, len(possible_champions))):
         regions["Match"].locations.append("Starting Champion " + str(i+1))
     

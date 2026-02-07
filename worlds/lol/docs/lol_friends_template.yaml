@@ -1,0 +1,47 @@
+# LOL friends template (one file per player)
+#
+# How to use:
+# 1. Copy this file into a Players/ folder (create it if needed).
+# 2. Make one copy per player
+# 3. Each player edits only their own file.
+#
+# Notes:
+# - If Champions is empty, all champions from the API are used.
+# - Exclude Champions always removes from the pool.
+# - Champion Subset Count will randomly reduce the pool if it is smaller than the pool size.
+# - For a fixed pool, set Champion Subset Count to the final pool size.
+#
+description: LOL Friend Template
+name: PlayerName{number}
+game:
+  League of Legends: 1
+
+League of Legends:
+  # Modes: victories | champion_victories | objectives
+  check_mode: champion_victories
+
+  # Start with this many champions
+  starting_champions: 1
+
+  # Final pool size after Champions and Exclude Champions
+  champion_subset_count: 20
+
+  # Optional: list only the champions you want.
+  # Leave empty to use all champions from the API.
+  champions: [ ]
+
+  # Exclude any champions you do NOT want in your pool.
+  exclude_champions:
+    - Example Champion Name
+
+  # Only used when check_mode = victories
+  victory_checks: 20
+
+  # Goal tuning (LP percent of LP items)
+  required_lp: 50
+
+  # These only affect objectives mode
+  required_kills: 3
+  required_assists: 5
+  required_creep_score: 100
+  required_vision_score: 30

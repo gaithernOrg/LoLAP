@@ -203,3 +203,7 @@ def launch():
     colorama.init()
     asyncio.run(main(args))
     colorama.deinit()
+
+
+if __name__ == "__main__":
+    launch()

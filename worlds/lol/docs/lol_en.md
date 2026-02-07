@@ -1,5 +1,17 @@
 # Kingdom Hearts RECOM Randomizer Setup Guide
 
+## LoL Check Mode
+
+`Check Mode` controls how checks are generated. Use `victories` (default) to get one check per win, `champion_victories` to get one check per champion you win with (goal is to win with all champions in your pool), or `objectives` to use in-match objective checks.
+
+`Victory Checks` sets how many win-based checks are available when using `victories`.
+
+## Champion Selection
+
+`Champions` is optional. If left empty, all champions from the API are used.
+
+`Exclude Champions` removes champions from the possible pool after the initial selection.
+
 ##Setting up the required mods
 1. Install OpenKH and the LUA Backend.
 
